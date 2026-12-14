@@ -2,7 +2,15 @@
 <html lang="ru">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#080d18"><title>LoL Roulette</title>
+<meta name="theme-color" content="#080d18">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="LoL Roulette">
+<meta name="mobile-web-app-capable" content="yes">
+<link rel="manifest" href="./manifest.json">
+<link rel="icon" href="./icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="./icon.svg">
+<title>LoL Roulette — приложение</title>
 <style>
 :root{--gold:#c8aa6e;--gold2:#f0d99a;--bg:#080d18;--panel:#111a2b;--muted:#91a0b7}
 *{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 50% -20%,#263955 0,#101a2b 40%,#080d18 78%);color:#f4f0e8;font:16px Inter,system-ui,Arial;min-height:100vh}
@@ -16,10 +24,21 @@ main{width:min(1120px,94vw);margin:24px auto 60px}.lanes{display:grid;grid-templ
 .side{background:linear-gradient(145deg,#17243a,#0d1524);border:1px solid #35445b;border-radius:16px;padding:22px;display:flex;flex-direction:column;gap:16px}.side h2{font:25px Georgia,serif;color:var(--gold2);margin:0}.desc{color:var(--muted);font-size:14px;line-height:1.5}
 .spin{border:0;border-radius:9px;padding:17px 18px;background:linear-gradient(135deg,#f0d99a,#b18a4d);color:#15110a;font-weight:900;letter-spacing:.12em;font-size:16px;cursor:pointer;box-shadow:0 7px 25px #c8aa6e30}.spin:disabled{opacity:.55;cursor:wait}.tools{display:flex;gap:9px}.secondary{flex:1;background:#202e43;color:#d9e0eb;border:1px solid #3b4c65;border-radius:8px;padding:11px;cursor:pointer}.mode.active{border-color:var(--gold);color:var(--gold2);background:#26334a}.search{width:100%;background:#0b1321;border:1px solid #35445b;border-radius:8px;padding:12px;color:white;font-size:15px;outline:none}.search:focus{border-color:var(--gold)}
 .check{display:flex;gap:9px;align-items:center;color:#c5cfdd;font-size:14px}.count{color:var(--muted);font-size:12px}.pool{margin-top:20px;background:#111a2b;border:1px solid #2b3b52;border-radius:14px;padding:18px}.poolhead{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:13px}.pool h3{margin:0;color:var(--gold2);font:21px Georgia,serif}.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(78px,1fr));gap:8px;max-height:300px;overflow:auto}.tile{background:#0b1321;border:1px solid #29394e;border-radius:7px;padding:5px;cursor:pointer;color:#dce4ee;font-size:11px;text-align:center}.tile img{width:100%;aspect-ratio:1;object-fit:cover;border-radius:4px;display:block;margin-bottom:5px}.tile.off{opacity:.28;filter:grayscale(1);border-color:#613d3d}.tile:hover{border-color:var(--gold)}footer{text-align:center;color:#65748b;font-size:12px;padding:25px}
+.installbar{width:min(1120px,94vw);margin:14px auto 0;display:flex;justify-content:center}
+.installbtn{background:#202e43;color:#f0d99a;border:1px solid #8a744c;border-radius:10px;padding:12px 18px;font-weight:800;cursor:pointer}
+.installhelp{display:none;width:min(760px,94vw);margin:12px auto;background:#111a2b;border:1px solid #66583b;border-radius:12px;padding:16px;color:#dce4ee;line-height:1.55}
+.installhelp.open{display:block}.installhelp b{color:#f0d99a}
+.mode{min-width:calc(50% - 5px);font-size:12px}
+.history{margin-top:18px;background:#111a2b;border:1px solid #2b3b52;border-radius:14px;padding:16px}
+.history h3{margin:0 0 10px;color:var(--gold2);font:20px Georgia,serif}
+.historylist{display:flex;flex-wrap:wrap;gap:7px}.historyitem{background:#0b1321;border:1px solid #35445b;border-radius:20px;padding:7px 10px;font-size:12px;color:#dce4ee}
+@media(max-width:720px){.stage{grid-template-columns:1fr}.hero{min-height:390px}.lanes{gap:5px}.lane{font-size:11px;padding:13px 2px}.side{padding:17px}.tools{flex-wrap:wrap}.mode{min-width:calc(50% - 5px)}}
 @media(max-width:720px){.stage{grid-template-columns:1fr}.hero{min-height:390px}.lanes{gap:5px}.lane{font-size:11px;padding:13px 2px}.side{padding:17px}}
 </style></head>
 <body>
 <header><div class="eyebrow">УЩЕЛЬЕ ПРИЗЫВАТЕЛЕЙ • СЛУЧАЙНЫЙ ВЫБОР</div><h1>РУЛЕТКА ЛИГИ ЛЕГЕНД</h1><p class="sub">Случайная роль и чемпион — или только чемпион на выбранной линии</p></header>
+<div class="installbar"><button class="installbtn" id="installHelpBtn">＋ Установить на iPhone</button></div>
+<div class="installhelp" id="installHelp"><b>Как установить рулетку на iPhone:</b><br>1. Открой эту страницу в Safari.<br>2. Нажми кнопку «Поделиться» (квадрат со стрелкой вверх).<br>3. Выбери «На экран Домой».<br>4. Нажми «Добавить».<br><span style="color:#91a0b7;font-size:13px">После этого рулетка появится рядом с обычными приложениями. Для загрузки чемпионов и артов понадобится интернет.</span></div>
 <main>
 <nav class="lanes" aria-label="Выбор линии">
 <button class="lane active" data-lane="TOP">ВЕРХ</button><button class="lane" data-lane="JUNGLE">ЛЕС</button><button class="lane" data-lane="MID">МИД</button><button class="lane" data-lane="ADC">АДК</button><button class="lane" data-lane="SUPPORT">САППОРТ</button>
@@ -33,6 +52,7 @@ main{width:min(1120px,94vw);margin:24px auto 60px}.lanes{display:grid;grid-templ
 <div class="count" id="count">Загружаем чемпионов…</div>
 </aside></section>
 <section class="pool"><div class="poolhead"><h3>Список чемпионов</h3><span class="count">Нажми на чемпиона, чтобы исключить его из выбора</span></div><div class="grid" id="grid"></div></section>
+<section class="history"><h3>Последние результаты</h3><div class="historylist" id="historyList"><span class="count">Пока пусто — крути рулетку!</span></div></section>
 </main><footer>Неофициальный фан-проект. League of Legends и материалы чемпионов принадлежат Riot Games.</footer>
 <script>
 const rolePools={
@@ -43,7 +63,7 @@ ADC:"Aphelios Ashe Caitlyn Corki Draven Ezreal Jhin Jinx Kaisa Kalista KogMaw Lu
 SUPPORT:"Alistar Bard Blitzcrank Braum Brand Janna Karma Leona Lulu Milio Morgana Nami Nautilus Neeko Pantheon Pyke Rakan Rell RenataGlasc Senna Seraphine Shaco Sona Soraka Swain TahmKench Taric Thresh VelKoz Xerath Yuumi Zilean Zyra".split(" ")
 };
 const names={TOP:"Верхняя линия",JUNGLE:"Лес",MID:"Центральная линия",ADC:"Стрелок",SUPPORT:"Поддержка"};
-let champions=[],version="",lane="TOP",mode="both",excluded=new Set(),last=null,busy=false;
+let champions=[],version="",lane="TOP",mode="both",excluded=new Set(JSON.parse(localStorage.getItem("lolExcluded")||"[]")),last=null,busy=false,history=JSON.parse(localStorage.getItem("lolHistory")||"[]");
 const $=id=>document.getElementById(id);
 function key(s){return s.replace(/[^a-z0-9]/gi,"").toLowerCase()}
 function rolesFor(id){return Object.entries(rolePools).filter(([r,arr])=>arr.some(x=>key(x)===key(id))).map(([r])=>r)}
@@ -57,11 +77,13 @@ async function init(){
  }catch(e){$("count").textContent="Не удалось загрузить список. Проверь подключение к интернету.";console.error(e)}
 }
 function available(forLane=lane){const q=$("search").value.trim().toLowerCase();return champions.filter(c=>c.roles.includes(forLane)&&!excluded.has(c.id)&&(!q||c.name.toLowerCase().includes(q)||c.id.toLowerCase().includes(q)))}
+function saveState(){localStorage.setItem("lolExcluded",JSON.stringify([...excluded]));localStorage.setItem("lolHistory",JSON.stringify(history));}
+function drawHistory(){$("historyList").innerHTML=history.length?history.map(x=>'<span class="historyitem">'+x+'</span>').join(""):'<span class="count">Пока пусто — крути рулетку!</span>';}
 function render(){
  const q=$("search").value.trim().toLowerCase();
  const arr=champions.filter(c=>c.roles.includes(lane)&&(!q||c.name.toLowerCase().includes(q)||c.id.toLowerCase().includes(q))).filter(c=>$("showExcluded").checked||!excluded.has(c.id));
  $("grid").innerHTML=arr.map(c=>'<button class="tile '+(excluded.has(c.id)?'off':'')+'" data-id="'+c.id+'" title="'+c.name+'"><img loading="lazy" src="https://ddragon.leagueoflegends.com/cdn/'+version+'/img/champion/'+c.image.full+'" alt=""><span>'+c.name+'</span></button>').join("");
- $("grid").querySelectorAll(".tile").forEach(b=>b.addEventListener("click",()=>{const id=b.dataset.id;if(mode==="role"){const c=champions.find(x=>x.id===id);if(!c)return;$("champName").textContent=c.name;$("champTitle").textContent=c.title;$("laneLabel").textContent=names[lane].toUpperCase();const img=$("splash");img.hidden=false;img.style.opacity=0;img.src="https://ddragon.leagueoflegends.com/cdn/img/champion/splash/"+c.id+"_0.jpg";img.onload=()=>img.style.opacity=1;$("placeholder").style.display="none";return;}excluded.has(id)?excluded.delete(id):excluded.add(id);render()}));
+ $("grid").querySelectorAll(".tile").forEach(b=>b.addEventListener("click",()=>{const id=b.dataset.id;if(mode==="role"){const c=champions.find(x=>x.id===id);if(!c)return;$("champName").textContent=c.name;$("champTitle").textContent=c.title;$("laneLabel").textContent=names[lane].toUpperCase();const img=$("splash");img.hidden=false;img.style.opacity=0;img.src="https://ddragon.leagueoflegends.com/cdn/img/champion/splash/"+c.id+"_0.jpg";img.onload=()=>img.style.opacity=1;$("placeholder").style.display="none";return;}excluded.has(id)?excluded.delete(id):excluded.add(id);saveState();render()}));
  $("count").textContent=available().length+" доступно из "+champions.filter(c=>c.roles.includes(lane)).length+" для этой линии";
 }
 function choose(){
@@ -73,11 +95,15 @@ function choose(){
  const options=pool.filter(c=>c.id!==last);const c=(options.length?options:pool)[Math.floor(Math.random()*(options.length||pool.length))];last=c.id;lane=pickedLane;
  document.querySelectorAll(".lane").forEach(x=>x.classList.toggle("active",x.dataset.lane===lane));
  $("champName").textContent=c.name;$("champTitle").textContent=c.title;$("laneLabel").textContent=names[lane].toUpperCase();
+ history.unshift(names[lane]+" — "+c.name);history=history.slice(0,8);saveState();drawHistory();
  const img=$("splash");img.hidden=false;img.style.opacity=0;img.src="https://ddragon.leagueoflegends.com/cdn/img/champion/splash/"+c.id+"_0.jpg";img.onload=()=>img.style.opacity=1;$("placeholder").style.display="none";
 }
 function spin(){if(busy||!champions.length)return;busy=true;$("spin").disabled=true;$("spin").textContent="✦ ВЫБИРАЕМ…";let n=0;const t=setInterval(()=>{let rollLane=lane;if(mode==="both"||mode==="role"||mode==="all"){const possible=Object.keys(rolePools);rollLane=possible[Math.floor(Math.random()*possible.length)];}const p=mode==="all"?champions.filter(c=>!excluded.has(c.id)):available(rollLane);if(p.length){const c=p[Math.floor(Math.random()*p.length)];$("champName").textContent=c.name;$("champTitle").textContent=c.title;$("laneLabel").textContent=names[rollLane].toUpperCase()}n++;if(n>15){clearInterval(t);choose();busy=false;$("spin").disabled=false;$("spin").textContent="✦ КРУТИТЬ РУЛЕТКУ ✦"}},75)}
 document.querySelectorAll(".mode").forEach(b=>b.addEventListener("click",()=>{mode=b.dataset.mode;document.querySelectorAll(".mode").forEach(x=>x.classList.toggle("active",x===b));$("laneLabel").textContent=mode==="both"?"РОЛЬ И ЧЕМПИОН СЛУЧАЙНО":mode==="role"?"СЛУЧАЙНАЯ РОЛЬ":mode==="all"?"ВСЁ СЛУЧАЙНО":"ВЫБРАННАЯ ЛИНИЯ";}));
 document.querySelectorAll(".lane").forEach(b=>b.addEventListener("click",()=>{lane=b.dataset.lane;last=null;document.querySelectorAll(".lane").forEach(x=>x.classList.toggle("active",x===b));$("laneLabel").textContent=names[lane].toUpperCase();$("champName").textContent="Твой чемпион?";$("champTitle").textContent="Нажми кнопку, чтобы испытать удачу";$("splash").hidden=true;$("placeholder").style.display="grid";render()}));
-$("spin").addEventListener("click",spin);$("again").addEventListener("click",spin);$("reset").addEventListener("click",()=>{excluded.clear();render()});$("search").addEventListener("input",render);$("showExcluded").addEventListener("change",render);
+$("spin").addEventListener("click",spin);$("again").addEventListener("click",spin);$("reset").addEventListener("click",()=>{excluded.clear();saveState();render()});$("search").addEventListener("input",render);$("showExcluded").addEventListener("change",render);
+$("installHelpBtn").addEventListener("click",()=> $("installHelp").classList.toggle("open"));
+drawHistory();
+if("serviceWorker" in navigator){window.addEventListener("load",()=>navigator.serviceWorker.register("./sw.js").catch(err=>console.log("SW:",err)));}
 init();
 </script></body></html>
