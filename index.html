@@ -14,25 +14,25 @@ main{width:min(1120px,94vw);margin:24px auto 60px}.lanes{display:grid;grid-templ
 .placeholder{position:absolute;inset:0;display:grid;place-items:center;color:#718096;font-size:70px}
 .result{position:absolute;z-index:2;bottom:25px;left:25px;right:25px}.tag{color:var(--gold2);font-size:12px;letter-spacing:.22em;font-weight:800}.champ{font:clamp(34px,5vw,54px) Georgia,serif;margin:5px 0 0;text-shadow:0 2px 14px #000}.hint{color:#c4cbd5;margin-top:5px}
 .side{background:linear-gradient(145deg,#17243a,#0d1524);border:1px solid #35445b;border-radius:16px;padding:22px;display:flex;flex-direction:column;gap:16px}.side h2{font:25px Georgia,serif;color:var(--gold2);margin:0}.desc{color:var(--muted);font-size:14px;line-height:1.5}
-.spin{border:0;border-radius:9px;padding:17px 18px;background:linear-gradient(135deg,#f0d99a,#b18a4d);color:#15110a;font-weight:900;letter-spacing:.12em;font-size:16px;cursor:pointer;box-shadow:0 7px 25px #c8aa6e30}.spin:disabled{opacity:.55;cursor:wait}.tools{display:flex;gap:9px}.secondary{flex:1;background:#202e43;color:#d9e0eb;border:1px solid #3b4c65;border-radius:8px;padding:11px;cursor:pointer}.search{width:100%;background:#0b1321;border:1px solid #35445b;border-radius:8px;padding:12px;color:white;font-size:15px;outline:none}.search:focus{border-color:var(--gold)}
+.spin{border:0;border-radius:9px;padding:17px 18px;background:linear-gradient(135deg,#f0d99a,#b18a4d);color:#15110a;font-weight:900;letter-spacing:.12em;font-size:16px;cursor:pointer;box-shadow:0 7px 25px #c8aa6e30}.spin:disabled{opacity:.55;cursor:wait}.tools{display:flex;gap:9px}.secondary{flex:1;background:#202e43;color:#d9e0eb;border:1px solid #3b4c65;border-radius:8px;padding:11px;cursor:pointer}.mode.active{border-color:var(--gold);color:var(--gold2);background:#26334a}.search{width:100%;background:#0b1321;border:1px solid #35445b;border-radius:8px;padding:12px;color:white;font-size:15px;outline:none}.search:focus{border-color:var(--gold)}
 .check{display:flex;gap:9px;align-items:center;color:#c5cfdd;font-size:14px}.count{color:var(--muted);font-size:12px}.pool{margin-top:20px;background:#111a2b;border:1px solid #2b3b52;border-radius:14px;padding:18px}.poolhead{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:13px}.pool h3{margin:0;color:var(--gold2);font:21px Georgia,serif}.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(78px,1fr));gap:8px;max-height:300px;overflow:auto}.tile{background:#0b1321;border:1px solid #29394e;border-radius:7px;padding:5px;cursor:pointer;color:#dce4ee;font-size:11px;text-align:center}.tile img{width:100%;aspect-ratio:1;object-fit:cover;border-radius:4px;display:block;margin-bottom:5px}.tile.off{opacity:.28;filter:grayscale(1);border-color:#613d3d}.tile:hover{border-color:var(--gold)}footer{text-align:center;color:#65748b;font-size:12px;padding:25px}
 @media(max-width:720px){.stage{grid-template-columns:1fr}.hero{min-height:390px}.lanes{gap:5px}.lane{font-size:11px;padding:13px 2px}.side{padding:17px}}
 </style></head>
 <body>
-<header><div class="eyebrow">SUMMONER'S RIFT • RANDOM PICKER</div><h1>LEAGUE ROULETTE</h1><p class="sub">Случайный чемпион для каждой линии</p></header>
+<header><div class="eyebrow">УЩЕЛЬЕ ПРИЗЫВАТЕЛЕЙ • СЛУЧАЙНЫЙ ВЫБОР</div><h1>РУЛЕТКА ЛИГИ ЛЕГЕНД</h1><p class="sub">Случайная роль и чемпион — или только чемпион на выбранной линии</p></header>
 <main>
 <nav class="lanes" aria-label="Выбор линии">
-<button class="lane active" data-lane="TOP">TOP</button><button class="lane" data-lane="JUNGLE">JUNGLE</button><button class="lane" data-lane="MID">MID</button><button class="lane" data-lane="ADC">ADC</button><button class="lane" data-lane="SUPPORT">SUPPORT</button>
+<button class="lane active" data-lane="TOP">ВЕРХ</button><button class="lane" data-lane="JUNGLE">ЛЕС</button><button class="lane" data-lane="MID">МИД</button><button class="lane" data-lane="ADC">АДК</button><button class="lane" data-lane="SUPPORT">САППОРТ</button>
 </nav>
 <section class="stage">
 <div class="hero"><div class="placeholder" id="placeholder">⚔</div><img id="splash" alt="Сплеш-арт чемпиона" hidden><div class="result"><div class="tag" id="laneLabel">TOP LANE</div><div class="champ" id="champName">Твой чемпион?</div><div class="hint" id="champTitle">Нажми кнопку, чтобы испытать удачу</div></div></div>
-<aside class="side"><h2>Выбор судьбы</h2><p class="desc">Выбери позицию и крути рулетку. Чемпионы и арты загружаются из официального Data Dragon Riot Games.</p>
+<aside class="side"><h2>Режим рулетки</h2><p class="desc">Выбери, что будет выпадать случайно. В первом режиме случайными будут и роль, и чемпион. Во втором — только чемпион на выбранной линии.</p><div class="tools"><button class="secondary mode active" data-mode="both">Роль + чемпион</button><button class="secondary mode" data-mode="champ">Только чемпион</button></div>
 <button class="spin" id="spin">✦ КРУТИТЬ РУЛЕТКУ ✦</button><div class="tools"><button class="secondary" id="again">Ещё раз</button><button class="secondary" id="reset">Сбросить исключения</button></div>
 <input class="search" id="search" placeholder="Поиск чемпиона…" autocomplete="off">
 <label class="check"><input type="checkbox" id="showExcluded"> Показывать исключённых чемпионов</label>
 <div class="count" id="count">Загружаем чемпионов…</div>
 </aside></section>
-<section class="pool"><div class="poolhead"><h3>Пул чемпионов</h3><span class="count">Нажми на чемпиона, чтобы исключить его</span></div><div class="grid" id="grid"></div></section>
+<section class="pool"><div class="poolhead"><h3>Список чемпионов</h3><span class="count">Нажми на чемпиона, чтобы исключить его из выбора</span></div><div class="grid" id="grid"></div></section>
 </main><footer>Неофициальный фан-проект. League of Legends и материалы чемпионов принадлежат Riot Games.</footer>
 <script>
 const rolePools={
@@ -42,21 +42,21 @@ MID:"Ahri Akali Anivia Annie AurelionSol Azir Cassiopeia Corki Diana Ekko Fizz G
 ADC:"Aphelios Ashe Caitlyn Corki Draven Ezreal Jhin Jinx Kaisa Kalista KogMaw Lucian MissFortune Nilah Samira Senna Seraphine Sivir Smolder Tristana Twitch Varus Vayne Xayah Yasuo".split(" "),
 SUPPORT:"Alistar Bard Blitzcrank Braum Brand Janna Karma Leona Lulu Milio Morgana Nami Nautilus Neeko Pantheon Pyke Rakan Rell RenataGlasc Senna Seraphine Shaco Sona Soraka Swain TahmKench Taric Thresh VelKoz Xerath Yuumi Zilean Zyra".split(" ")
 };
-const names={TOP:"Верхняя линия",JUNGLE:"Лес",MID:"Центральная линия",ADC:"Нижняя линия / стрелок",SUPPORT:"Поддержка"};
-let champions=[],version="",lane="TOP",excluded=new Set(),last=null,busy=false;
+const names={TOP:"Верхняя линия",JUNGLE:"Лес",MID:"Центральная линия",ADC:"Стрелок",SUPPORT:"Поддержка"};
+let champions=[],version="",lane="TOP",mode="both",excluded=new Set(),last=null,busy=false;
 const $=id=>document.getElementById(id);
 function key(s){return s.replace(/[^a-z0-9]/gi,"").toLowerCase()}
 function rolesFor(id){return Object.entries(rolePools).filter(([r,arr])=>arr.some(x=>key(x)===key(id))).map(([r])=>r)}
 async function init(){
  try{
   const v=await fetch("https://ddragon.leagueoflegends.com/api/versions.json").then(r=>r.json());version=v[0];
-  const d=await fetch("https://ddragon.leagueoflegends.com/cdn/"+version+"/data/en_US/champion.json").then(r=>r.json());
+  const d=await fetch("https://ddragon.leagueoflegends.com/cdn/"+version+"/data/ru_RU/champion.json").then(r=>r.json());
   champions=Object.values(d.data).map(c=>({...c,roles:rolesFor(c.id)})).sort((a,b)=>a.name.localeCompare(b.name));
   $("count").textContent=champions.length+" чемпионов • версия Data Dragon "+version;
   render();
  }catch(e){$("count").textContent="Не удалось загрузить список. Проверь подключение к интернету.";console.error(e)}
 }
-function available(){const q=$("search").value.trim().toLowerCase();return champions.filter(c=>c.roles.includes(lane)&&!excluded.has(c.id)&&(!q||c.name.toLowerCase().includes(q)||c.id.toLowerCase().includes(q)))}
+function available(forLane=lane){const q=$("search").value.trim().toLowerCase();return champions.filter(c=>c.roles.includes(forLane)&&!excluded.has(c.id)&&(!q||c.name.toLowerCase().includes(q)||c.id.toLowerCase().includes(q)))}
 function render(){
  const q=$("search").value.trim().toLowerCase();
  const arr=champions.filter(c=>c.roles.includes(lane)&&(!q||c.name.toLowerCase().includes(q)||c.id.toLowerCase().includes(q))).filter(c=>$("showExcluded").checked||!excluded.has(c.id));
@@ -65,13 +65,17 @@ function render(){
  $("count").textContent=available().length+" доступно из "+champions.filter(c=>c.roles.includes(lane)).length+" для этой линии";
 }
 function choose(){
- const pool=available();if(!pool.length){$("champName").textContent="Нет чемпионов";$("champTitle").textContent="Сними исключения или измени поиск";return}
- const options=pool.filter(c=>c.id!==last);const c=(options.length?options:pool)[Math.floor(Math.random()*(options.length||pool.length))];last=c.id;
- $("champName").textContent=c.name;$("champTitle").textContent=c.title;$("laneLabel").textContent=lane+" • "+names[lane].toUpperCase();
+ let pickedLane=lane;
+ if(mode==="both"){const possible=Object.keys(rolePools).filter(r=>available(r).length);if(!possible.length){$("champName").textContent="Нет чемпионов";$("champTitle").textContent="Сними исключения или измени поиск";return}pickedLane=possible[Math.floor(Math.random()*possible.length)];}
+ const pool=available(pickedLane);if(!pool.length){$("champName").textContent="Нет чемпионов";$("champTitle").textContent="Сними исключения или измени поиск";return}
+ const options=pool.filter(c=>c.id!==last);const c=(options.length?options:pool)[Math.floor(Math.random()*(options.length||pool.length))];last=c.id;lane=pickedLane;
+ document.querySelectorAll(".lane").forEach(x=>x.classList.toggle("active",x.dataset.lane===lane));
+ $("champName").textContent=c.name;$("champTitle").textContent=c.title;$("laneLabel").textContent=names[lane].toUpperCase();
  const img=$("splash");img.hidden=false;img.style.opacity=0;img.src="https://ddragon.leagueoflegends.com/cdn/img/champion/splash/"+c.id+"_0.jpg";img.onload=()=>img.style.opacity=1;$("placeholder").style.display="none";
 }
-function spin(){if(busy||!champions.length)return;busy=true;$("spin").disabled=true;$("spin").textContent="✦ ВЫБИРАЕМ…";let n=0;const t=setInterval(()=>{const p=available();if(p.length){const c=p[Math.floor(Math.random()*p.length)];$("champName").textContent=c.name;$("champTitle").textContent=c.title;$("laneLabel").textContent=lane+" • "+names[lane].toUpperCase()}n++;if(n>15){clearInterval(t);choose();busy=false;$("spin").disabled=false;$("spin").textContent="✦ КРУТИТЬ РУЛЕТКУ ✦"}},75)}
-document.querySelectorAll(".lane").forEach(b=>b.addEventListener("click",()=>{lane=b.dataset.lane;last=null;document.querySelectorAll(".lane").forEach(x=>x.classList.toggle("active",x===b));$("laneLabel").textContent=lane+" • "+names[lane].toUpperCase();$("champName").textContent="Твой чемпион?";$("champTitle").textContent="Нажми кнопку, чтобы испытать удачу";$("splash").hidden=true;$("placeholder").style.display="grid";render()}));
+function spin(){if(busy||!champions.length)return;busy=true;$("spin").disabled=true;$("spin").textContent="✦ ВЫБИРАЕМ…";let n=0;const t=setInterval(()=>{let rollLane=lane;if(mode==="both"){const possible=Object.keys(rolePools).filter(r=>available(r).length);if(possible.length)rollLane=possible[Math.floor(Math.random()*possible.length)];}const p=available(rollLane);if(p.length){const c=p[Math.floor(Math.random()*p.length)];$("champName").textContent=c.name;$("champTitle").textContent=c.title;$("laneLabel").textContent=names[rollLane].toUpperCase()}n++;if(n>15){clearInterval(t);choose();busy=false;$("spin").disabled=false;$("spin").textContent="✦ КРУТИТЬ РУЛЕТКУ ✦"}},75)}
+document.querySelectorAll(".mode").forEach(b=>b.addEventListener("click",()=>{mode=b.dataset.mode;document.querySelectorAll(".mode").forEach(x=>x.classList.toggle("active",x===b));$("laneLabel").textContent=mode==="both"?"РОЛЬ И ЧЕМПИОН СЛУЧАЙНО":"ВЫБРАННАЯ ЛИНИЯ";}));
+document.querySelectorAll(".lane").forEach(b=>b.addEventListener("click",()=>{lane=b.dataset.lane;last=null;document.querySelectorAll(".lane").forEach(x=>x.classList.toggle("active",x===b));$("laneLabel").textContent=names[lane].toUpperCase();$("champName").textContent="Твой чемпион?";$("champTitle").textContent="Нажми кнопку, чтобы испытать удачу";$("splash").hidden=true;$("placeholder").style.display="grid";render()}));
 $("spin").addEventListener("click",spin);$("again").addEventListener("click",spin);$("reset").addEventListener("click",()=>{excluded.clear();render()});$("search").addEventListener("input",render);$("showExcluded").addEventListener("change",render);
 init();
 </script></body></html>
