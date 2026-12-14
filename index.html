@@ -61,7 +61,7 @@ function render(){
  const q=$("search").value.trim().toLowerCase();
  const arr=champions.filter(c=>c.roles.includes(lane)&&(!q||c.name.toLowerCase().includes(q)||c.id.toLowerCase().includes(q))).filter(c=>$("showExcluded").checked||!excluded.has(c.id));
  $("grid").innerHTML=arr.map(c=>'<button class="tile '+(excluded.has(c.id)?'off':'')+'" data-id="'+c.id+'" title="'+c.name+'"><img loading="lazy" src="https://ddragon.leagueoflegends.com/cdn/'+version+'/img/champion/'+c.image.full+'" alt=""><span>'+c.name+'</span></button>').join("");
- $("grid").querySelectorAll(".tile").forEach(b=>b.addEventListener("click",()=>{const id=b.dataset.id;excluded.has(id)?excluded.delete(id):excluded.add(id);render()}));
+ $("grid").querySelectorAll(".tile").forEach(b=>b.addEventListener("click",()=>{const id=b.dataset.id;if(mode==="role"){const c=champions.find(x=>x.id===id);if(!c)return;$("champName").textContent=c.name;$("champTitle").textContent=c.title;$("laneLabel").textContent=names[lane].toUpperCase();const img=$("splash");img.hidden=false;img.style.opacity=0;img.src="https://ddragon.leagueoflegends.com/cdn/img/champion/splash/"+c.id+"_0.jpg";img.onload=()=>img.style.opacity=1;$("placeholder").style.display="none";return;}excluded.has(id)?excluded.delete(id):excluded.add(id);render()}));
  $("count").textContent=available().length+" доступно из "+champions.filter(c=>c.roles.includes(lane)).length+" для этой линии";
 }
 function choose(){
