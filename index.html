@@ -25,7 +25,7 @@ main{width:min(1120px,94vw);margin:24px auto 60px}.lanes{display:grid;grid-templ
 .spin{border:0;border-radius:9px;padding:17px 18px;background:linear-gradient(135deg,#f0d99a,#b18a4d);color:#15110a;font-weight:900;letter-spacing:.12em;font-size:16px;cursor:pointer;box-shadow:0 7px 25px #c8aa6e30}.spin:disabled{opacity:.55;cursor:wait}.tools{display:flex;gap:9px}.secondary{flex:1;background:#202e43;color:#d9e0eb;border:1px solid #3b4c65;border-radius:8px;padding:11px;cursor:pointer}.mode.active{border-color:var(--gold);color:var(--gold2);background:#26334a}.search{width:100%;background:#0b1321;border:1px solid #35445b;border-radius:8px;padding:12px;color:white;font-size:15px;outline:none}.search:focus{border-color:var(--gold)}
 .check{display:flex;gap:9px;align-items:center;color:#c5cfdd;font-size:14px}.count{color:var(--muted);font-size:12px}.pool{margin-top:20px;background:#111a2b;border:1px solid #2b3b52;border-radius:14px;padding:18px}.poolhead{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:13px}.pool h3{margin:0;color:var(--gold2);font:21px Georgia,serif}.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(78px,1fr));gap:8px;max-height:300px;overflow:auto}.tile{background:#0b1321;border:1px solid #29394e;border-radius:7px;padding:5px;cursor:pointer;color:#dce4ee;font-size:11px;text-align:center}.tile img{width:100%;aspect-ratio:1;object-fit:cover;border-radius:4px;display:block;margin-bottom:5px}.tile.off{opacity:.28;filter:grayscale(1);border-color:#613d3d}.tile:hover{border-color:var(--gold)}footer{text-align:center;color:#65748b;font-size:12px;padding:25px}.counterbox{margin-top:18px;background:linear-gradient(145deg,#17243a,#0d1524);border:1px solid #66583b;border-radius:14px;padding:18px}
 .counterbox h3{margin:0 0 8px;color:var(--gold2);font:22px Georgia,serif}
-.side .counterbox{margin:0;padding:14px;background:#0b1321;border-color:#66583b}.side .counterbox h3{font-size:19px}.side .counterintro{font-size:12px;margin:6px 0 10px}.side .counterresult{grid-template-columns:repeat(3,minmax(0,1fr));gap:7px}.side .countercard{padding:6px}.side .countercard strong{font-size:11px}.side .countercard small{display:none}.side .countercard img{margin-bottom:4px}.side .counterempty{font-size:12px;padding:10px}.side .countercontrols{grid-template-columns:1fr;gap:7px}.side .countercontrols .spin{grid-column:auto;padding:12px;font-size:13px}.counterintro{color:var(--muted);font-size:13px;line-height:1.5;margin:0 0 14px}
+.side .counterbox{margin:0;padding:14px;background:#0b1321;border-color:#66583b}.side .counterbox h3{font-size:19px}.side .counterintro{font-size:12px;margin:6px 0 10px}.side .counterresult{display:flex;flex-wrap:wrap;gap:7px;min-width:0}.side .counterresult>*{width:100%;min-width:0;box-sizing:border-box;overflow-wrap:anywhere}.side .counterresult .countercard{width:calc(33.333% - 5px)}.side .countercard{padding:6px}.side .countercard strong{font-size:11px}.side .countercard small{display:none}.side .countercard img{margin-bottom:4px}.side .counterempty{font-size:12px;padding:10px;display:block;width:100%;min-width:0;box-sizing:border-box;overflow-wrap:anywhere}.side .countercontrols{grid-template-columns:1fr;gap:7px}.side .countercontrols .spin{grid-column:auto;padding:12px;font-size:13px}.counterintro{color:var(--muted);font-size:13px;line-height:1.5;margin:0 0 14px}
 .countercontrols{display:grid;grid-template-columns:1fr 1.3fr;gap:9px}.countercontrols .spin{grid-column:1/-1}
 .counterselect{min-width:0;background:#0b1321;border:1px solid #465875;border-radius:8px;padding:12px;color:#fff;font-size:15px}
 .counterresult{margin-top:15px;display:grid;grid-template-columns:repeat(auto-fit,minmax(115px,1fr));gap:10px}
@@ -68,7 +68,7 @@ main{width:min(1120px,94vw);margin:24px auto 60px}.lanes{display:grid;grid-templ
 <p class="counterintro">Выбери линию и чемпиона соперника — контрпик появится здесь.</p><p class="counterintro"><a class="counterlink" href="https://seemeta.com/en/lol/counter" target="_blank" rel="noopener">Статистика контрпиков по патчу</a></p>
 <div class="countercontrols">
 <select class="counterselect" id="enemyLane"><option value="TOP">Верхняя линия</option><option value="JUNGLE">Лес</option><option value="MID">Центральная линия</option><option value="ADC">Стрелок</option><option value="SUPPORT">Поддержка</option></select>
-<select class="counterselect" id="enemySelect"><option value="">Сначала загружаем чемпионов…</option></select>
+<input class="counterselect" id="enemySearch" list="enemyOptions" placeholder="Поиск чемпиона на этой линии…" autocomplete="off"><datalist id="enemyOptions"></datalist>
 <button class="spin" id="counterBtn">НАЙТИ КОНТРПИК</button>
 </div>
 <div class="counterresult" id="counterResult"><div class="counterempty">1. Выбери линию соперника. 2. Выбери его чемпиона. 3. Нажми «Найти контрпик».</div></div>
@@ -115,17 +115,14 @@ function championById(id){return champions.find(c=>c.id===id);}
 function matchupUrl(id){return "https://lolalytics.com/lol/"+id.toLowerCase()+"/counters/";}
 function counterCard(c){return '<div class="countercard"><img loading="lazy" src="https://ddragon.leagueoflegends.com/cdn/'+version+'/img/champion/'+c.image.full+'" alt=""><strong>'+c.name+'</strong><small>'+c.title+'</small></div>';}
 function showEnemyCounters(){
- const enemyId=$("enemySelect").value;
- const enemy=championById(enemyId);
+ const typed=$("enemySearch").value.trim().toLowerCase();
  const enemyLaneValue=$("enemyLane").value;
- if(!enemy){$("counterResult").innerHTML='<div class="counterempty">Сначала выбери вражеского чемпиона.</div>';return;}
- const data=counterHints[enemyId];
- if(!data||data.role!==enemyLaneValue){
-  $("counterResult").innerHTML='<div class="counterempty">Для этого чемпиона пока нет встроенной подсказки на линии «'+names[enemyLaneValue]+'». Посмотри актуальную статистику матчапов: <a class="counterlink" target="_blank" rel="noopener" href="'+matchupUrl(enemyId)+'">контрпики '+enemy.name+' на Lolalytics</a>. Данные статистики меняются с патчами.</div>';
-  return;
- }
+ const enemy=champions.find(c=>c.roles.includes(enemyLaneValue)&&(c.name.toLowerCase()===typed||c.id.toLowerCase()===typed));
+ if(!typed||!enemy){$("counterResult").innerHTML='<div class="counterempty">Выбери линию и найди чемпиона из списка этой роли.</div>';return;}
+ const data=counterHints[enemy.id];
+ if(!data||data.role!==enemyLaneValue){$("counterResult").innerHTML='<div class="counterempty">Для '+enemy.name+' пока нет встроенной рекомендации на линии «'+names[enemyLaneValue]+'». Посмотри актуальную статистику: <a class="counterlink" target="_blank" rel="noopener" href="'+matchupUrl(enemy.id)+'">контрпики '+enemy.name+' на Lolalytics</a>.</div>';return;}
  const picks=data.picks.map(championById).filter(Boolean);
- $("counterResult").innerHTML='<div class="counterempty" style="grid-column:1/-1">Против <b>'+enemy.name+'</b> на линии «'+names[enemyLaneValue]+'» можно рассмотреть:</div>'+picks.map(counterCard).join("")+'<div class="counterempty" style="grid-column:1/-1">Это ориентировочная подборка, а не расчёт текущего винрейта. <a class="counterlink" target="_blank" rel="noopener" href="'+matchupUrl(enemyId)+'">Проверить актуальную статистику матчапов</a>.</div>';
+ $("counterResult").innerHTML='<div class="counterempty">Против <b>'+enemy.name+'</b> на линии «'+names[enemyLaneValue]+'» можно рассмотреть:</div>'+picks.map(counterCard).join("")+'<div class="counterempty">Это ориентировочная подборка, не расчёт текущего винрейта. <a class="counterlink" target="_blank" rel="noopener" href="'+matchupUrl(enemy.id)+'">Проверить статистику матчапов</a>.</div>';
 }
 function showCountersForMyPick(champ){
  const data=counterHints[champ.id];
@@ -134,7 +131,14 @@ function showCountersForMyPick(champ){
  const body=enemies.length?enemies.map(counterCard).join(""):'<div class="counterempty" style="grid-column:1/-1">Для этого чемпиона пока нет встроенной выборки. Открой актуальные матчапы: <a class="counterlink" target="_blank" rel="noopener" href="'+matchupUrl(champ.id)+'">Lolalytics</a>.</div>';
  $("myCounterResult").innerHTML=title+body+'<div class="counterempty" style="grid-column:1/-1">Подсказки — ориентир по матчапам, а не гарантия победы. Смотри актуальные данные по патчу и своей линии.</div>';
 }
-function fillEnemySelect(){$("enemyLane").value=enemyLane;const sel=$("enemySelect");sel.innerHTML='<option value="">Выбери чемпиона противника…</option>'+champions.map(c=>'<option value="'+c.id+'">'+c.name+'</option>').join("");}
+function fillEnemySelect(){
+ $("enemyLane").value=enemyLane;
+ const role=$("enemyLane").value;
+ const list=champions.filter(c=>c.roles.includes(role)).sort((a,b)=>a.name.localeCompare(b.name));
+ $("enemyOptions").innerHTML=list.map(c=>'<option value="'+c.name+'"></option>').join("");
+ $("enemySearch").value="";
+ $("enemySearch").placeholder="Поиск среди "+list.length+" чемпионов линии «"+names[role]+"»…";
+}
 function saveState(){localStorage.setItem("lolExcluded",JSON.stringify([...excluded]));localStorage.setItem("lolHistory",JSON.stringify(history));}
 function drawHistory(){$("historyList").innerHTML=history.length?history.map(x=>'<span class="historyitem">'+x+'</span>').join(""):'<span class="count">Пока пусто — крути рулетку!</span>';}
 function render(){
@@ -161,7 +165,7 @@ document.querySelectorAll(".mode").forEach(b=>b.addEventListener("click",()=>{mo
 document.querySelectorAll(".lane").forEach(b=>b.addEventListener("click",()=>{lane=b.dataset.lane;enemyLane=lane;$("enemyLane").value=enemyLane;last=null;document.querySelectorAll(".lane").forEach(x=>x.classList.toggle("active",x===b));$("laneLabel").textContent=names[lane].toUpperCase();$("champName").textContent="Твой чемпион?";$("champTitle").textContent="Нажми кнопку, чтобы испытать удачу";$("splash").hidden=true;$("placeholder").style.display="grid";render()}));
 $("spin").addEventListener("click",spin);$("again").addEventListener("click",spin);$("reset").addEventListener("click",()=>{excluded.clear();saveState();render()});$("search").addEventListener("input",render);$("showExcluded").addEventListener("change",render);
 $("installHelpBtn").addEventListener("click",()=> $("installHelp").classList.toggle("open"));
-$("counterBtn").addEventListener("click",showEnemyCounters);$("enemyLane").addEventListener("change",()=>{enemyLane=$("enemyLane").value;});
+$("counterBtn").addEventListener("click",showEnemyCounters);$("enemyLane").addEventListener("change",()=>{enemyLane=$("enemyLane").value;fillEnemySelect();$("counterResult").innerHTML='<div class="counterempty">Теперь выбери чемпиона на линии «'+names[enemyLane]+'».</div>';});$("enemyLane").addEventListener("change",()=>{enemyLane=$("enemyLane").value;});
 
 drawHistory();
 if("serviceWorker" in navigator){window.addEventListener("load",()=>navigator.serviceWorker.register("./sw.js").catch(err=>console.log("SW:",err)));}
