@@ -145,7 +145,7 @@ function counterCard(item){
 }
 function matchupSourceNote(){
  const date=matchupDB&&matchupDB.updatedAt?new Date(matchupDB.updatedAt).toLocaleDateString("ru-RU"):"";
- return '<div class="counterempty matchup-source">Источник: LOL-Peak · Ranked Emerald+ · снимок данных '+date+'. Процент — винрейт указанного контрпика в матчапе; число игр показано рядом. Это не live-статистика.</div>';
+ return '<div class="counterempty matchup-source">Источник: <a class="counterlink" target="_blank" rel="noopener" href="https://github.com/fkher003/LOL-Peak">LOL-Peak</a> · Ranked Emerald+ · набор '+matchupDB.version+' · снимок '+date+'. Процент — винрейт указанного контрпика в матчапе; число игр показано рядом. Это не live-статистика. Данные распространяются по MIT License.</div>';
 }
 function renderMatchup(champ,role,targetId,titleText){
  const entry=matchupFor(champ,role);
