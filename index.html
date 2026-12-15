@@ -52,17 +52,6 @@ main{width:min(1120px,94vw);margin:24px auto 60px}.lanes{display:grid;grid-templ
 <div class="installbar"><button class="installbtn" id="installHelpBtn">＋ Установить на iPhone</button></div>
 <div class="installhelp" id="installHelp"><b>Как установить рулетку на iPhone:</b><br>1. Открой эту страницу в Safari.<br>2. Нажми кнопку «Поделиться» (квадрат со стрелкой вверх).<br>3. Выбери «На экран Домой».<br>4. Нажми «Добавить».<br><span style="color:#91a0b7;font-size:13px">После этого рулетка появится рядом с обычными приложениями. Для загрузки чемпионов и артов понадобится интернет.</span></div>
 <main>
-<nav class="lanes" aria-label="Выбор линии">
-<button class="lane active" data-lane="TOP">ВЕРХ</button><button class="lane" data-lane="JUNGLE">ЛЕС</button><button class="lane" data-lane="MID">МИД</button><button class="lane" data-lane="ADC">АДК</button><button class="lane" data-lane="SUPPORT">САППОРТ</button>
-</nav>
-<section class="stage">
-<div class="hero"><div class="placeholder" id="placeholder">⚔</div><img id="splash" alt="Сплеш-арт чемпиона" hidden><div class="result"><div class="tag" id="laneLabel">TOP LANE</div><div class="champ" id="champName">Твой чемпион?</div><div class="hint" id="champTitle">Нажми кнопку, чтобы испытать удачу</div></div></div>
-<aside class="side"><h2>Режим рулетки</h2><p class="desc">Выбери, что будет выпадать случайно. В первом режиме случайными будут и роль, и чемпион. Во втором — только чемпион на выбранной линии.</p><div class="tools"><button class="secondary mode active" data-mode="both">Роль + чемпион</button><button class="secondary mode" data-mode="role">Только роль</button><button class="secondary mode" data-mode="champ">Только чемпион</button><button class="secondary mode" data-mode="all">Полный рандом</button></div>
-<button class="spin" id="spin">✦ КРУТИТЬ РУЛЕТКУ ✦</button><div class="tools"><button class="secondary" id="again">Ещё раз</button><button class="secondary" id="reset">Сбросить исключения</button></div>
-<input class="search" id="search" placeholder="Поиск чемпиона…" autocomplete="off">
-<label class="check"><input type="checkbox" id="showExcluded"> Показывать исключённых чемпионов</label>
-<div class="count" id="count">Загружаем чемпионов…</div>
-</aside></section>
 <section class="counterbox" id="counterBox">
 <div class="eyebrow">ПОМОЩЬ В ВЫБОРЕ ЧЕМПИОНА</div>
 <h3>Подбор контрпика</h3>
@@ -76,6 +65,18 @@ main{width:min(1120px,94vw);margin:24px auto 60px}.lanes{display:grid;grid-templ
 <p class="counterintro">Матчапы зависят от патча, ранга и умения играть на чемпионе. Рекомендации — ориентир, а не гарантия победы.</p>
 </section>
 <section class="counterbox" id="myCountersBox"><h3>Кто контрит моего чемпиона?</h3><div class="counterresult" id="myCounterResult"><div class="counterempty">После прокрутки рулетки здесь появятся неудобные противники для выпавшего чемпиона.</div></div></section>
+<nav class="lanes" aria-label="Выбор линии">
+<button class="lane active" data-lane="TOP">ВЕРХ</button><button class="lane" data-lane="JUNGLE">ЛЕС</button><button class="lane" data-lane="MID">МИД</button><button class="lane" data-lane="ADC">АДК</button><button class="lane" data-lane="SUPPORT">САППОРТ</button>
+</nav>
+<section class="stage">
+<div class="hero"><div class="placeholder" id="placeholder">⚔</div><img id="splash" alt="Сплеш-арт чемпиона" hidden><div class="result"><div class="tag" id="laneLabel">TOP LANE</div><div class="champ" id="champName">Твой чемпион?</div><div class="hint" id="champTitle">Нажми кнопку, чтобы испытать удачу</div></div></div>
+<aside class="side"><h2>Режим рулетки</h2><p class="desc">Выбери, что будет выпадать случайно. В первом режиме случайными будут и роль, и чемпион. Во втором — только чемпион на выбранной линии.</p><div class="tools"><button class="secondary mode active" data-mode="both">Роль + чемпион</button><button class="secondary mode" data-mode="role">Только роль</button><button class="secondary mode" data-mode="champ">Только чемпион</button><button class="secondary mode" data-mode="all">Полный рандом</button></div>
+<button class="spin" id="spin">✦ КРУТИТЬ РУЛЕТКУ ✦</button><div class="tools"><button class="secondary" id="again">Ещё раз</button><button class="secondary" id="reset">Сбросить исключения</button></div>
+<input class="search" id="search" placeholder="Поиск чемпиона…" autocomplete="off">
+<label class="check"><input type="checkbox" id="showExcluded"> Показывать исключённых чемпионов</label>
+<div class="count" id="count">Загружаем чемпионов…</div>
+</aside></section>
+
 <section class="pool"><div class="poolhead"><h3>Список чемпионов</h3><span class="count">Нажми на чемпиона, чтобы исключить его из выбора</span></div><div class="grid" id="grid"></div></section>
 <section class="history"><h3>Последние результаты</h3><div class="historylist" id="historyList"><span class="count">Пока пусто — крути рулетку!</span></div></section>
 </main><footer>Неофициальный фан-проект. League of Legends и материалы чемпионов принадлежат Riot Games.</footer>
