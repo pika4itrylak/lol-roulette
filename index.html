@@ -137,14 +137,19 @@ function matchupFor(champ,role){
  return null;
 }
 function findCounterChampion(item){
- const raw=item.championKey||item.championSlug||"";
- const byId=championById(raw);
- if(byId)return byId;
- const slug=counterSlug(raw);
- const bySlug=champions.find(c=>counterSlug(c.id)===slug);
- if(bySlug)return bySlug;
- const wanted=key(item.championName||"");
- return wanted?champions.find(c=>key(c.name)===wanted)||null:null;
+ const raw=String(item.championKey||item.championSlug||"").trim().toLowerCase();
+ const display=String(item.championName||"").trim().toLowerCase();
+ // Match the source's champion key directly to Data Dragon's champion ID.
+ let champ=champions.find(c=>String(c.id).toLowerCase()===raw);
+ if(champ)return champ;
+ // Explicit aliases for the few source/Data Dragon naming differences.
+ const aliases={monkeyking:"wukong",nunu:"nunu&willump",renata:"renataglasc",ksante:"ksante",chogath:"chogath",drmundo:"drmundo",jarvaniv:"jarvaniv",leesin:"leesin",masteryi:"masteryi",missfortune:"missfortune",reksai:"reksai",twistedfate:"twistedfate",aurelionsol:"aurelionsol",belveth:"belveth",khazix:"khazix",kogmaw:"kogmaw",velkoz:"velkoz",tahmkench:"tahmkench"};
+ const alias=aliases[raw]||raw;
+ champ=champions.find(c=>String(c.id).toLowerCase().replace(/[^a-z0-9]/g,"")===alias.replace(/[^a-z0-9]/g,""));
+ if(champ)return champ;
+ const normName=display.replace(/[^a-z0-9]/g,"");
+ if(normName)champ=champions.find(c=>String(c.name).toLowerCase().replace(/[^a-z0-9]/g,"")===normName||String(c.id).toLowerCase().replace(/[^a-z0-9]/g,"")===normName);
+ return champ||null;
 }
 function counterCard(item){
  const champ=findCounterChampion(item);
