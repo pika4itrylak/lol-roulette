@@ -25,7 +25,7 @@ main{width:min(1120px,94vw);margin:24px auto 60px}.lanes{display:grid;grid-templ
 .spin{border:0;border-radius:9px;padding:17px 18px;background:linear-gradient(135deg,#f0d99a,#b18a4d);color:#15110a;font-weight:900;letter-spacing:.12em;font-size:16px;cursor:pointer;box-shadow:0 7px 25px #c8aa6e30}.spin:disabled{opacity:.55;cursor:wait}.tools{display:flex;gap:9px}.secondary{flex:1;background:#202e43;color:#d9e0eb;border:1px solid #3b4c65;border-radius:8px;padding:11px;cursor:pointer}.mode.active{border-color:var(--gold);color:var(--gold2);background:#26334a}.search{width:100%;background:#0b1321;border:1px solid #35445b;border-radius:8px;padding:12px;color:white;font-size:15px;outline:none}.search:focus{border-color:var(--gold)}
 .check{display:flex;gap:9px;align-items:center;color:#c5cfdd;font-size:14px}.count{color:var(--muted);font-size:12px}.pool{margin-top:20px;background:#111a2b;border:1px solid #2b3b52;border-radius:14px;padding:18px}.poolhead{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:13px}.pool h3{margin:0;color:var(--gold2);font:21px Georgia,serif}.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(78px,1fr));gap:8px;max-height:300px;overflow:auto}.tile{background:#0b1321;border:1px solid #29394e;border-radius:7px;padding:5px;cursor:pointer;color:#dce4ee;font-size:11px;text-align:center}.tile img{width:100%;aspect-ratio:1;object-fit:cover;border-radius:4px;display:block;margin-bottom:5px}.tile.off{opacity:.28;filter:grayscale(1);border-color:#613d3d}.tile:hover{border-color:var(--gold)}footer{text-align:center;color:#65748b;font-size:12px;padding:25px}.counterbox{margin-top:18px;background:linear-gradient(145deg,#17243a,#0d1524);border:1px solid #66583b;border-radius:14px;padding:18px}
 .counterbox h3{margin:0 0 8px;color:var(--gold2);font:22px Georgia,serif}
-.counterintro{color:var(--muted);font-size:13px;line-height:1.5;margin:0 0 14px}
+.side .counterbox{margin:0;padding:14px;background:#0b1321;border-color:#66583b}.side .counterbox h3{font-size:19px}.side .counterintro{font-size:12px;margin:6px 0 10px}.side .counterresult{grid-template-columns:repeat(3,minmax(0,1fr));gap:7px}.side .countercard{padding:6px}.side .countercard strong{font-size:11px}.side .countercard small{display:none}.side .countercard img{margin-bottom:4px}.side .counterempty{font-size:12px;padding:10px}.side .countercontrols{grid-template-columns:1fr;gap:7px}.side .countercontrols .spin{grid-column:auto;padding:12px;font-size:13px}.counterintro{color:var(--muted);font-size:13px;line-height:1.5;margin:0 0 14px}
 .countercontrols{display:grid;grid-template-columns:1fr 1.3fr;gap:9px}.countercontrols .spin{grid-column:1/-1}
 .counterselect{min-width:0;background:#0b1321;border:1px solid #465875;border-radius:8px;padding:12px;color:#fff;font-size:15px}
 .counterresult{margin-top:15px;display:grid;grid-template-columns:repeat(auto-fit,minmax(115px,1fr));gap:10px}
@@ -52,19 +52,6 @@ main{width:min(1120px,94vw);margin:24px auto 60px}.lanes{display:grid;grid-templ
 <div class="installbar"><button class="installbtn" id="installHelpBtn">＋ Установить на iPhone</button></div>
 <div class="installhelp" id="installHelp"><b>Как установить рулетку на iPhone:</b><br>1. Открой эту страницу в Safari.<br>2. Нажми кнопку «Поделиться» (квадрат со стрелкой вверх).<br>3. Выбери «На экран Домой».<br>4. Нажми «Добавить».<br><span style="color:#91a0b7;font-size:13px">После этого рулетка появится рядом с обычными приложениями. Для загрузки чемпионов и артов понадобится интернет.</span></div>
 <main>
-<section class="counterbox" id="counterBox">
-<div class="eyebrow">ПОМОЩЬ В ВЫБОРЕ ЧЕМПИОНА</div>
-<h3>Подбор контрпика</h3>
-<p class="counterintro">Знаешь, кого выбрал соперник? Укажи его линию и чемпиона — покажем варианты ответа. После прокрутки ниже появится обратный список: кто может контрить тебя. Для чемпионов без встроенной подсказки откроется статистика матчапов.</p><p class="counterintro"><a class="counterlink" href="https://seemeta.com/en/lol/counter" target="_blank" rel="noopener">Открыть общую статистику контрпиков по текущему патчу</a></p>
-<div class="countercontrols">
-<select class="counterselect" id="enemyLane"><option value="TOP">Верхняя линия</option><option value="JUNGLE">Лес</option><option value="MID">Центральная линия</option><option value="ADC">Стрелок</option><option value="SUPPORT">Поддержка</option></select>
-<select class="counterselect" id="enemySelect"><option value="">Сначала загружаем чемпионов…</option></select>
-<button class="spin" id="counterBtn">НАЙТИ КОНТРПИК</button>
-</div>
-<div class="counterresult" id="counterResult"><div class="counterempty">1. Выбери линию соперника. 2. Выбери его чемпиона. 3. Нажми «Найти контрпик».</div></div>
-<p class="counterintro">Матчапы зависят от патча, ранга и умения играть на чемпионе. Рекомендации — ориентир, а не гарантия победы.</p>
-</section>
-<section class="counterbox" id="myCountersBox"><h3>Кто контрит моего чемпиона?</h3><div class="counterresult" id="myCounterResult"><div class="counterempty">После прокрутки рулетки здесь появятся неудобные противники для выпавшего чемпиона.</div></div></section>
 <nav class="lanes" aria-label="Выбор линии">
 <button class="lane active" data-lane="TOP">ВЕРХ</button><button class="lane" data-lane="JUNGLE">ЛЕС</button><button class="lane" data-lane="MID">МИД</button><button class="lane" data-lane="ADC">АДК</button><button class="lane" data-lane="SUPPORT">САППОРТ</button>
 </nav>
@@ -75,6 +62,19 @@ main{width:min(1120px,94vw);margin:24px auto 60px}.lanes{display:grid;grid-templ
 <input class="search" id="search" placeholder="Поиск чемпиона…" autocomplete="off">
 <label class="check"><input type="checkbox" id="showExcluded"> Показывать исключённых чемпионов</label>
 <div class="count" id="count">Загружаем чемпионов…</div>
+<section class="counterbox" id="counterBox">
+<div class="eyebrow">ПОМОЩЬ В ВЫБОРЕ ЧЕМПИОНА</div>
+<h3>Подбор контрпика</h3>
+<p class="counterintro">Выбери линию и чемпиона соперника — контрпик появится здесь.</p><p class="counterintro"><a class="counterlink" href="https://seemeta.com/en/lol/counter" target="_blank" rel="noopener">Статистика контрпиков по патчу</a></p>
+<div class="countercontrols">
+<select class="counterselect" id="enemyLane"><option value="TOP">Верхняя линия</option><option value="JUNGLE">Лес</option><option value="MID">Центральная линия</option><option value="ADC">Стрелок</option><option value="SUPPORT">Поддержка</option></select>
+<select class="counterselect" id="enemySelect"><option value="">Сначала загружаем чемпионов…</option></select>
+<button class="spin" id="counterBtn">НАЙТИ КОНТРПИК</button>
+</div>
+<div class="counterresult" id="counterResult"><div class="counterempty">1. Выбери линию соперника. 2. Выбери его чемпиона. 3. Нажми «Найти контрпик».</div></div>
+<p class="counterintro">Матчапы зависят от патча, ранга и умения играть на чемпионе. Рекомендации — ориентир, а не гарантия победы.</p>
+</section>
+<section class="counterbox" id="myCountersBox"><h3>Кто контрит мой выбор?</h3><div class="counterresult" id="myCounterResult"><div class="counterempty">После прокрутки рулетки здесь появятся неудобные противники для выпавшего чемпиона.</div></div></section>
 </aside></section>
 
 <section class="pool"><div class="poolhead"><h3>Список чемпионов</h3><span class="count">Нажми на чемпиона, чтобы исключить его из выбора</span></div><div class="grid" id="grid"></div></section>
