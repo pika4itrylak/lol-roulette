@@ -55,7 +55,7 @@ main{width:min(1120px,94vw);margin:24px auto 60px}.lanes{display:grid;grid-templ
 <section class="counterbox" id="counterBox">
 <div class="eyebrow">ПОМОЩЬ В ВЫБОРЕ ЧЕМПИОНА</div>
 <h3>Подбор контрпика</h3>
-<p class="counterintro">Знаешь, кого выбрал соперник? Укажи его линию и чемпиона — покажем варианты ответа. После прокрутки ниже появится обратный список: кто может контрить тебя.</p>
+<p class="counterintro">Знаешь, кого выбрал соперник? Укажи его линию и чемпиона — покажем варианты ответа. После прокрутки ниже появится обратный список: кто может контрить тебя. Для чемпионов без встроенной подсказки откроется статистика матчапов.</p><p class="counterintro"><a class="counterlink" href="https://seemeta.com/en/lol/counter" target="_blank" rel="noopener">Открыть общую статистику контрпиков по текущему патчу</a></p>
 <div class="countercontrols">
 <select class="counterselect" id="enemyLane"><option value="TOP">Верхняя линия</option><option value="JUNGLE">Лес</option><option value="MID">Центральная линия</option><option value="ADC">Стрелок</option><option value="SUPPORT">Поддержка</option></select>
 <select class="counterselect" id="enemySelect"><option value="">Сначала загружаем чемпионов…</option></select>
@@ -124,7 +124,7 @@ function showEnemyCounters(){
   return;
  }
  const picks=data.picks.map(championById).filter(Boolean);
- $("counterResult").innerHTML='<div class="counterempty" style="grid-column:1/-1">Против <b>'+enemy.name+'</b> на линии «'+names[enemyLane]+'» можно рассмотреть:</div>'+picks.map(counterCard).join("")+'<div class="counterempty" style="grid-column:1/-1">Это ориентировочная подборка, а не расчёт текущего винрейта. <a class="counterlink" target="_blank" rel="noopener" href="'+matchupUrl(enemyId)+'">Проверить актуальную статистику матчапов</a>.</div>';
+ $("counterResult").innerHTML='<div class="counterempty" style="grid-column:1/-1">Против <b>'+enemy.name+'</b> на линии «'+names[enemyLaneValue]+'» можно рассмотреть:</div>'+picks.map(counterCard).join("")+'<div class="counterempty" style="grid-column:1/-1">Это ориентировочная подборка, а не расчёт текущего винрейта. <a class="counterlink" target="_blank" rel="noopener" href="'+matchupUrl(enemyId)+'">Проверить актуальную статистику матчапов</a>.</div>';
 }
 function showCountersForMyPick(champ){
  const enemies=Object.entries(counterHints).filter(([enemyId,d])=>d.role===lane&&d.picks.includes(champ.id)).map(([id])=>championById(id)).filter(Boolean).slice(0,6);
