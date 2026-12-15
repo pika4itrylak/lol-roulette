@@ -102,20 +102,20 @@ const $=id=>document.getElementById(id);
 function key(s){return s.replace(/[^a-z0-9]/gi,"").toLowerCase()}
 function rolesFor(id){
  const found=new Set(Object.entries(rolePools).filter(([r,arr])=>arr.some(x=>key(x)===key(id))).map(([r])=>r));
- if(matchupDB&&matchupDB.matchups)for(const entry of Object.values(matchupDB.matchups)){if(key(entry.championSlug)===key(id)){const role=normalizeLane(entry.lane);if(names[role])found.add(role);}}
+ if(matchupDB&&matchupDB.matchups)for(const entry of Object.values(matchupDB.matchups)){if(entry&&entry.championSlug&&key(entry.championSlug)===key(id)){const role=normalizeLane(entry.lane);if(names[role])found.add(role);}}
  return [...found];
 }
 async function init(){
  try{
-  const [v,md]=await Promise.all([fetch("https://ddragon.leagueoflegends.com/api/versions.json").then(r=>r.json()),fetch("./matchups.json",{cache:"no-store"}).then(r=>r.json())]);version=v[0];matchupDB=md;
+  const v=await fetch("https://ddragon.leagueoflegends.com/api/versions.json").then(r=>{if(!r.ok)throw new Error("Data Dragon version request failed");return r.json()});version=v[0];matchupDB=await fetch("./matchups.json",{cache:"no-store"}).then(r=>{if(!r.ok)throw new Error("Matchup database unavailable");return r.json()}).catch(e=>{console.warn("Matchup database:",e);return null});
   const d=await fetch("https://ddragon.leagueoflegends.com/cdn/"+version+"/data/ru_RU/champion.json").then(r=>r.json());
   champions=Object.values(d.data).map(c=>({...c,roles:rolesFor(c.id)})).sort((a,b)=>a.name.localeCompare(b.name));
   $("count").textContent=champions.length+" чемпионов • версия Data Dragon "+version;
-  fillEnemySelect();render();$("count").textContent=champions.length+" чемпионов • данные матчапов: "+Object.keys(matchupDB.matchups||{}).length+" линий/чемпионов";
+  fillEnemySelect();render();$("count").textContent=champions.length+" чемпионов • данные матчапов: "+Object.keys(matchupDB?.matchups||{}).length+" записей матчапов";
  }catch(e){$("count").textContent="Не удалось загрузить список. Проверь подключение к интернету.";console.error(e)}
 }
 function available(forLane=lane){const q=$("search").value.trim().toLowerCase();return champions.filter(c=>c.roles.includes(forLane)&&!excluded.has(c.id)&&(!q||c.name.toLowerCase().includes(q)||c.id.toLowerCase().includes(q)))}
-function championById(id){return champions.find(c=>c.id===id);}
+function championById(id){return champions.find(c=>c.id.toLowerCase()===String(id).toLowerCase());}
 function counterSlug(id){
  const aliases={NunuWillump:"nunu",Wukong:"monkeyking",RenataGlasc:"renata-glasc",KSante:"ksante"};
  return (aliases[id]||id).toLowerCase().replace(/[^a-z0-9]/g,"");
