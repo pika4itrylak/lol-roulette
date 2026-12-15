@@ -96,7 +96,7 @@ Aphelios:{role:"ADC",picks:["Caitlyn","Draven","Jhin"]},Ashe:{role:"ADC",picks:[
 Alistar:{role:"SUPPORT",picks:["Janna","Morgana","Bard"]},Blitzcrank:{role:"SUPPORT",picks:["Morgana","Braum","Thresh"]},Braum:{role:"SUPPORT",picks:["Morgana","Zyra","Brand"]},Janna:{role:"SUPPORT",picks:["Nautilus","Blitzcrank","Pyke"]},Lulu:{role:"SUPPORT",picks:["Nautilus","Blitzcrank","Pyke"]},Morgana:{role:"SUPPORT",picks:["Zyra","Brand","Bard"]},Nami:{role:"SUPPORT",picks:["Blitzcrank","Nautilus","Pyke"]},Nautilus:{role:"SUPPORT",picks:["Morgana","Braum","Janna"]},Pyke:{role:"SUPPORT",picks:["Nautilus","Leona","Rell"]},Rakan:{role:"SUPPORT",picks:["Janna","Nautilus","Poppy"]},Thresh:{role:"SUPPORT",picks:["Morgana","Braum","Zyra"]},Yuumi:{role:"SUPPORT",picks:["Nautilus","Blitzcrank","Leona"]}
 };
 const names={TOP:"Верхняя линия",JUNGLE:"Лес",MID:"Центральная линия",ADC:"Стрелок",SUPPORT:"Поддержка"};
-let champions=[],version="",lane="TOP",mode="both",excluded=new Set(JSON.parse(localStorage.getItem("lolExcluded")||"[]")),last=null,busy=false,history=JSON.parse(localStorage.getItem("lolHistory")||"[]");
+let champions=[],version="",lane="TOP",enemyLane="TOP",mode="both",excluded=new Set(JSON.parse(localStorage.getItem("lolExcluded")||"[]")),last=null,busy=false,history=JSON.parse(localStorage.getItem("lolHistory")||"[]");
 const $=id=>document.getElementById(id);
 function key(s){return s.replace(/[^a-z0-9]/gi,"").toLowerCase()}
 function rolesFor(id){return Object.entries(rolePools).filter(([r,arr])=>arr.some(x=>key(x)===key(id))).map(([r])=>r)}
@@ -116,11 +116,11 @@ function counterCard(c){return '<div class="countercard"><img loading="lazy" src
 function showEnemyCounters(){
  const enemyId=$("enemySelect").value;
  const enemy=championById(enemyId);
- const enemyLane=$("enemyLane").value;
+ const enemyLaneValue=$("enemyLane").value;
  if(!enemy){$("counterResult").innerHTML='<div class="counterempty">Сначала выбери вражеского чемпиона.</div>';return;}
  const data=counterHints[enemyId];
- if(!data||data.role!==enemyLane){
-  $("counterResult").innerHTML='<div class="counterempty">Для этого чемпиона пока нет встроенной подсказки на линии «'+names[enemyLane]+'». Посмотри актуальную статистику матчапов: <a class="counterlink" target="_blank" rel="noopener" href="'+matchupUrl(enemyId)+'">контрпики '+enemy.name+' на Lolalytics</a>. Данные статистики меняются с патчами.</div>';
+ if(!data||data.role!==enemyLaneValue){
+  $("counterResult").innerHTML='<div class="counterempty">Для этого чемпиона пока нет встроенной подсказки на линии «'+names[enemyLaneValue]+'». Посмотри актуальную статистику матчапов: <a class="counterlink" target="_blank" rel="noopener" href="'+matchupUrl(enemyId)+'">контрпики '+enemy.name+' на Lolalytics</a>. Данные статистики меняются с патчами.</div>';
   return;
  }
  const picks=data.picks.map(championById).filter(Boolean);
@@ -132,7 +132,7 @@ function showCountersForMyPick(champ){
  const body=enemies.length?enemies.map(counterCard).join(""):'<div class="counterempty" style="grid-column:1/-1">Встроенных данных для этого чемпиона пока недостаточно. Проверь статистику на <a class="counterlink" target="_blank" rel="noopener" href="'+matchupUrl(champ.id)+'">Lolalytics</a>.</div>';
  $("myCounterResult").innerHTML=title+body+'<div class="counterempty" style="grid-column:1/-1">Подсказки — ориентир по матчапам, а не гарантия победы. Смотри актуальные данные по патчу и своей линии.</div>';
 }
-function fillEnemySelect(){$("enemyLane").value=lane;const sel=$("enemySelect");sel.innerHTML='<option value="">Выбери чемпиона противника…</option>'+champions.map(c=>'<option value="'+c.id+'">'+c.name+'</option>').join("");}
+function fillEnemySelect(){$("enemyLane").value=enemyLane;const sel=$("enemySelect");sel.innerHTML='<option value="">Выбери чемпиона противника…</option>'+champions.map(c=>'<option value="'+c.id+'">'+c.name+'</option>').join("");}
 function saveState(){localStorage.setItem("lolExcluded",JSON.stringify([...excluded]));localStorage.setItem("lolHistory",JSON.stringify(history));}
 function drawHistory(){$("historyList").innerHTML=history.length?history.map(x=>'<span class="historyitem">'+x+'</span>').join(""):'<span class="count">Пока пусто — крути рулетку!</span>';}
 function render(){
@@ -156,10 +156,10 @@ function choose(){
 }
 function spin(){if(busy||!champions.length)return;busy=true;$("spin").disabled=true;$("spin").textContent="✦ ВЫБИРАЕМ…";let n=0;const t=setInterval(()=>{let rollLane=lane;if(mode==="both"||mode==="role"||mode==="all"){const possible=Object.keys(rolePools);rollLane=possible[Math.floor(Math.random()*possible.length)];}const p=mode==="all"?champions.filter(c=>!excluded.has(c.id)):available(rollLane);if(p.length){const c=p[Math.floor(Math.random()*p.length)];$("champName").textContent=c.name;$("champTitle").textContent=c.title;$("laneLabel").textContent=names[rollLane].toUpperCase()}n++;if(n>15){clearInterval(t);choose();busy=false;$("spin").disabled=false;$("spin").textContent="✦ КРУТИТЬ РУЛЕТКУ ✦"}},75)}
 document.querySelectorAll(".mode").forEach(b=>b.addEventListener("click",()=>{mode=b.dataset.mode;document.querySelectorAll(".mode").forEach(x=>x.classList.toggle("active",x===b));$("laneLabel").textContent=mode==="both"?"РОЛЬ И ЧЕМПИОН СЛУЧАЙНО":mode==="role"?"СЛУЧАЙНАЯ РОЛЬ":mode==="all"?"ВСЁ СЛУЧАЙНО":"ВЫБРАННАЯ ЛИНИЯ";}));
-document.querySelectorAll(".lane").forEach(b=>b.addEventListener("click",()=>{lane=b.dataset.lane;last=null;document.querySelectorAll(".lane").forEach(x=>x.classList.toggle("active",x===b));$("laneLabel").textContent=names[lane].toUpperCase();$("champName").textContent="Твой чемпион?";$("champTitle").textContent="Нажми кнопку, чтобы испытать удачу";$("splash").hidden=true;$("placeholder").style.display="grid";render()}));
+document.querySelectorAll(".lane").forEach(b=>b.addEventListener("click",()=>{lane=b.dataset.lane;enemyLane=lane;$("enemyLane").value=enemyLane;last=null;document.querySelectorAll(".lane").forEach(x=>x.classList.toggle("active",x===b));$("laneLabel").textContent=names[lane].toUpperCase();$("champName").textContent="Твой чемпион?";$("champTitle").textContent="Нажми кнопку, чтобы испытать удачу";$("splash").hidden=true;$("placeholder").style.display="grid";render()}));
 $("spin").addEventListener("click",spin);$("again").addEventListener("click",spin);$("reset").addEventListener("click",()=>{excluded.clear();saveState();render()});$("search").addEventListener("input",render);$("showExcluded").addEventListener("change",render);
 $("installHelpBtn").addEventListener("click",()=> $("installHelp").classList.toggle("open"));
-$("counterBtn").addEventListener("click",showEnemyCounters);
+$("counterBtn").addEventListener("click",showEnemyCounters);$("enemyLane").addEventListener("change",()=>{enemyLane=$("enemyLane").value;});
 
 drawHistory();
 if("serviceWorker" in navigator){window.addEventListener("load",()=>navigator.serviceWorker.register("./sw.js").catch(err=>console.log("SW:",err)));}
