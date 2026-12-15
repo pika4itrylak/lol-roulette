@@ -178,7 +178,7 @@ function showCountersForMyPick(champ){
   for(const entry of Object.values(matchupDB.matchups)){
    if(normalizeLane(entry.lane)!==wanted)continue;
    const against=entry.counters.find(x=>counterSlug(x.championKey)===ownSlug||key(x.championName)===key(champ.name));
-   if(!against)continue;
+   if(!against||against.winRate>=49.5)continue;
    const opponent=champions.find(c=>counterSlug(c.id)===counterSlug(entry.championSlug));
    if(opponent)rows.push({championKey:opponent.id,championName:opponent.name,winRate:100-against.winRate,playCount:against.playCount,tier:against.tier});
   }
