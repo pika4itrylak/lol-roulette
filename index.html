@@ -168,6 +168,6 @@ $("installHelpBtn").addEventListener("click",()=> $("installHelp").classList.tog
 $("counterBtn").addEventListener("click",showEnemyCounters);$("enemyLane").addEventListener("change",()=>{enemyLane=$("enemyLane").value;fillEnemySelect();$("counterResult").innerHTML='<div class="counterempty">Теперь выбери чемпиона на линии «'+names[enemyLane]+'».</div>';});$("enemyLane").addEventListener("change",()=>{enemyLane=$("enemyLane").value;});
 
 drawHistory();
-if("serviceWorker" in navigator){window.addEventListener("load",()=>navigator.serviceWorker.register("./sw.js").catch(err=>console.log("SW:",err)));}
+if("serviceWorker" in navigator){window.addEventListener("load",()=>navigator.serviceWorker.register("./sw.js",{updateViaCache:"none"}).then(reg=>reg.update()).catch(err=>console.log("SW:",err)));}
 init();
 </script></body></html>
