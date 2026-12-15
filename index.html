@@ -100,7 +100,11 @@ const names={TOP:"Верхняя линия",JUNGLE:"Лес",MID:"Централ
 let champions=[],version="",matchupDB=null,lane="TOP",enemyLane="TOP",mode="both",excluded=new Set(JSON.parse(localStorage.getItem("lolExcluded")||"[]")),last=null,busy=false,history=JSON.parse(localStorage.getItem("lolHistory")||"[]");
 const $=id=>document.getElementById(id);
 function key(s){return s.replace(/[^a-z0-9]/gi,"").toLowerCase()}
-function rolesFor(id){return Object.entries(rolePools).filter(([r,arr])=>arr.some(x=>key(x)===key(id))).map(([r])=>r)}
+function rolesFor(id){
+ const found=new Set(Object.entries(rolePools).filter(([r,arr])=>arr.some(x=>key(x)===key(id))).map(([r])=>r));
+ if(matchupDB&&matchupDB.matchups)for(const entry of Object.values(matchupDB.matchups)){if(key(entry.championSlug)===key(id)){const role=normalizeLane(entry.lane);if(names[role])found.add(role);}}
+ return [...found];
+}
 async function init(){
  try{
   const [v,md]=await Promise.all([fetch("https://ddragon.leagueoflegends.com/api/versions.json").then(r=>r.json()),fetch("./matchups.json",{cache:"no-store"}).then(r=>r.json())]);version=v[0];matchupDB=md;
@@ -166,7 +170,25 @@ function showEnemyCounters(){
  renderMatchup(enemy,role,"counterResult","Контрпики против");
 }
 function showCountersForMyPick(champ){
- renderMatchup(champ,lane,"myCounterResult","Кто контрит");
+ const target=$("myCounterResult");
+ const wanted=normalizeLane(lane);
+ const ownSlug=counterSlug(champ.id);
+ const rows=[];
+ if(matchupDB&&matchupDB.matchups){
+  for(const entry of Object.values(matchupDB.matchups)){
+   if(normalizeLane(entry.lane)!==wanted)continue;
+   const against=entry.counters.find(x=>counterSlug(x.championKey)===ownSlug||key(x.championName)===key(champ.name));
+   if(!against)continue;
+   const opponent=champions.find(c=>counterSlug(c.id)===counterSlug(entry.championSlug));
+   if(opponent)rows.push({championKey:opponent.id,championName:opponent.name,winRate:against.winRate,playCount:against.playCount,tier:against.tier});
+  }
+ }
+ rows.sort((a,b)=>b.winRate-a.winRate);
+ if(!rows.length){
+  target.innerHTML='<div class="counterempty">Для <b>'+champ.name+'</b> на линии «'+names[lane]+'» в наборе пока нет обратной статистики матчапов.</div>'+matchupSourceNote();
+  return;
+ }
+ target.innerHTML='<div class="counterempty matchup-heading">Противники с преимуществом над <b>'+champ.name+'</b> · '+names[lane]+'.</div><div class="matchup-grid">'+rows.map(counterCard).join("")+'</div>'+matchupSourceNote();
 }
 function fillEnemySelect(){
  $("enemyLane").value=enemyLane;
